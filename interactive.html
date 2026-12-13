@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="互动体验：非遗知识小测验、观展预约表单与非遗打卡清单，用交互的方式认识中国非遗。">
+    <meta name="keywords" content="非遗互动,非遗测验,观展预约,非遗打卡">
+    <meta name="author" content="李圣杰">
+    <title>互动体验 · 纹脉 · 中华非物质文化遗产数字馆</title>
+    <link rel="icon" type="image/png" href="images/站点图标.png">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <header class="site-header" id="top">
+        <div class="topbar">
+            <div class="wrap">
+                <span class="topbar-left">弘扬中华优秀传统文化 · 非遗数字长卷</span>
+                <span class="topbar-right">国家级非遗代表性项目 1557 项 · 人类非遗名录 44 项</span>
+            </div>
+        </div>
+
+        <div class="wrap nav-wrap">
+            <a class="brand" href="index.html" title="返回首页">
+                <span class="seal">纹脉</span>
+                <span class="brand-text">
+                    <strong>中华非遗数字馆</strong>
+                    <em>Intangible Cultural Heritage</em>
+                </span>
+            </a>
+
+            <button class="nav-toggle" id="navToggle" type="button" aria-label="展开导航菜单">
+                <span></span>
+            </button>
+
+            <nav class="site-nav" id="siteNav">
+                <ul>
+                    <li><a href="index.html">首 页</a></li>
+                    <li><a href="heritage.html">非遗名录</a></li>
+                    <li><a href="craft.html">匠心技艺</a></li>
+                    <li><a href="gallery.html">胶片藏珍</a></li>
+                    <li><a href="interactive.html" class="active">互动体验</a></li>
+                </ul>
+            </nav>
+
+            <button class="theme-btn" id="themeToggle" type="button" title="切换宣纸 / 夜展模式">夜</button>
+        </div>
+    </header>
+    <section class="page-banner" style="background-image: url('images/互动页横幅.jpg');">
+        <div class="wrap">
+            <p class="crumb"><a href="index.html">首页</a> / 互动体验</p>
+            <h1>互动体验
+                <small>看 见 之 后 · 动 手 之 前</small>
+            </h1>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="wrap">
+            <div class="sec-head reveal">
+                <span class="sec-tag">非 遗 小 测 验</span>
+                <h2>四道题，<em>试试你的眼力</em></h2>
+                <p class="sec-desc">题目都来自本站前两页的内容。选好后点击「交卷」，页面会立刻给出得分与解析。</p>
+                <div class="sec-line"></div>
+            </div>
+
+            <form class="quiz reveal" id="quizForm">
+                <div class="quiz-item" data-answer="b">
+                    <h4>1. 京剧在非物质文化遗产十大门类中属于哪一类？</h4>
+                    <div class="radio-group">
+                        <label><input type="radio" name="q1" value="a"> 传统音乐</label>
+                        <label><input type="radio" name="q1" value="b"> 传统戏剧</label>
+                        <label><input type="radio" name="q1" value="c"> 曲艺</label>
+                    </div>
+                </div>
+
+                <div class="quiz-item" data-answer="c">
+                    <h4>2. 2024 年列入联合国教科文组织人类非遗名录的中国项目是？</h4>
+                    <div class="radio-group">
+                        <label><input type="radio" name="q2" value="a"> 端午节</label>
+                        <label><input type="radio" name="q2" value="b"> 二十四节气</label>
+                        <label><input type="radio" name="q2" value="c"> 春节</label>
+                    </div>
+                </div>
+
+                <div class="quiz-item" data-answer="a">
+                    <h4>3. 榫卯结构中，凸出的部分叫什么？</h4>
+                    <div class="radio-group">
+                        <label><input type="radio" name="q3" value="a"> 榫</label>
+                        <label><input type="radio" name="q3" value="b"> 卯</label>
+                        <label><input type="radio" name="q3" value="c"> 斗</label>
+                    </div>
+                </div>
+
+                <div class="quiz-item" data-answer="b">
+                    <h4>4. 「中国传统制茶技艺及其相关习俗」列入人类非遗的年份是？</h4>
+                    <div class="radio-group">
+                        <label><input type="radio" name="q4" value="a"> 2011 年</label>
+                        <label><input type="radio" name="q4" value="b"> 2022 年</label>
+                        <label><input type="radio" name="q4" value="c"> 2016 年</label>
+                    </div>
+                </div>
+
+                <div class="form-actions" style="margin-top: 22px;">
+                    <button class="btn btn-solid" type="submit">交 卷</button>
+                    <button class="btn" type="reset" id="quizReset">重 答</button>
+                    <span class="form-tip">共 4 题，每题 25 分</span>
+                </div>
+
+                <p class="quiz-result" id="quizResult"></p>
+            </form>
+        </div>
+    </section>
+
+    <section class="section alt">
+        <div class="wrap">
+            <div class="sec-head reveal">
+                <span class="sec-tag">观 展 预 约</span>
+                <h2>写一张<em>体验预约卡</em></h2>
+                <p class="sec-desc">
+                    这是本站的表单演示：包含文本、电话、邮箱、日期、下拉、单选、复选、滑块与多行文本等控件，
+                    提交时由 JavaScript 完成校验（本页为前端演示，数据不会上传服务器）。
+                </p>
+                <div class="sec-line"></div>
+            </div>
+
+            <form class="form-panel reveal" id="bookForm" action="interactive.html" method="post" novalidate>
+                <div class="form-row">
+                    <div class="field">
+                        <label for="userName">姓 名 <b>*</b></label>
+                        <input type="text" id="userName" name="userName" placeholder="请填写真实姓名" required>
+                    </div>
+                    <div class="field">
+                        <label for="userPhone">手机号码 <b>*</b></label>
+                        <input type="tel" id="userPhone" name="userPhone" placeholder="11 位手机号" maxlength="11" required>
+                    </div>
+                    <div class="field">
+                        <label for="userMail">电子邮箱 <b>*</b></label>
+                        <input type="email" id="userMail" name="userMail" placeholder="name@example.com" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="field">
+                        <label for="visitDate">参观日期 <b>*</b></label>
+                        <input type="date" id="visitDate" name="visitDate" required>
+                    </div>
+                    <div class="field">
+                        <label for="visitItem">想体验的项目</label>
+                        <select id="visitItem" name="visitItem">
+                            <option value="剪纸">剪纸 · 一纸一剪</option>
+                            <option value="青花">青花 · 画坯分水</option>
+                            <option value="皮影">皮影 · 灯下操影</option>
+                            <option value="榫卯">榫卯 · 斗拱拼装</option>
+                            <option value="茶艺">制茶 · 杀青揉捻</option>
+                            <option value="竹编">竹编 · 剖篾编织</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label>同行人数</label>
+                        <div class="radio-group">
+                            <label><input type="radio" name="people" value="1" checked> 1 人</label>
+                            <label><input type="radio" name="people" value="2-3"> 2-3 人</label>
+                            <label><input type="radio" name="people" value="4+"> 4 人以上</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="field" style="flex: 1 1 100%;">
+                        <label>感兴趣的内容（可多选）</label>
+                        <div class="check-group">
+                            <label><input type="checkbox" name="interest" value="展览" checked> 静态展览</label>
+                            <label><input type="checkbox" name="interest" value="手作"> 手作体验</label>
+                            <label><input type="checkbox" name="interest" value="讲座"> 匠人讲座</label>
+                            <label><input type="checkbox" name="interest" value="亲子"> 亲子活动</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="field" style="flex: 1 1 100%;">
+                        <label for="level">你对非遗的了解程度：<span id="levelText">3</span> / 5</label>
+                        <input type="range" id="level" name="level" min="1" max="5" step="1" value="3">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="field" style="flex: 1 1 100%;">
+                        <label for="remark">留言：想对匠人说的话</label>
+                        <textarea id="remark" name="remark" placeholder="例如：希望了解剪纸纹样里的吉祥寓意……"></textarea>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button class="btn btn-solid" type="submit">提交预约</button>
+                    <button class="btn" type="reset">重新填写</button>
+                    <span class="form-tip">带 * 为必填项，提交后会在本页给出回执。</span>
+                </div>
+
+                <p class="form-msg" id="formMsg"></p>
+            </form>
+        </div>
+    </section>
+    <section class="section">
+        <div class="wrap">
+            <div class="sec-head reveal">
+                <span class="sec-tag">非 遗 打 卡</span>
+                <h2>点亮你的<em>非遗清单</em></h2>
+                <p class="sec-desc">勾选你已经亲眼见过、亲手做过的项目，进度条会实时变化。</p>
+                <div class="sec-line"></div>
+            </div>
+
+            <div class="form-panel reveal">
+                <div class="checklist" id="checklist">
+                    <label><input type="checkbox" value="剪纸"> 看过一场剪纸</label>
+                    <label><input type="checkbox" value="京剧"> 听过一折京剧</label>
+                    <label><input type="checkbox" value="皮影"> 看过一场皮影戏</label>
+                    <label><input type="checkbox" value="青花"> 见过一件青花瓷</label>
+                    <label><input type="checkbox" value="苏绣"> 摸过一幅苏绣</label>
+                    <label><input type="checkbox" value="榫卯"> 见过一处榫卯斗拱</label>
+                    <label><input type="checkbox" value="竹编"> 用过一件竹编器物</label>
+                    <label><input type="checkbox" value="制茶"> 看过一次手工制茶</label>
+                </div>
+
+                <div class="progress">
+                    <div class="progress-bar" id="progressBar"></div>
+                </div>
+                <p class="progress-text" id="progressText">已点亮 0 / 8 项</p>
+            </div>
+        </div>
+    </section>
+    <section class="section alt">
+        <div class="wrap">
+            <div class="sec-head reveal">
+                <span class="sec-tag">联 系 我 们</span>
+                <h2>关于这个站，<em>还想聊聊</em></h2>
+                <div class="sec-line"></div>
+            </div>
+
+            <div class="guide-grid">
+                <article class="guide-item reveal">
+                    <div class="guide-num">电</div>
+                    <h3>电话</h3>
+                    <p><a href="tel:15126453457">15126453457</a></p>
+                    <p style="min-height: auto; font-size: 13px;">课程作业相关问题欢迎来电</p>
+                </article>
+                <article class="guide-item reveal">
+                    <div class="guide-num">邮</div>
+                    <h3>邮箱</h3>
+                    <p><a href="mailto:1598065241@qq.com">1598065241@qq.com</a></p>
+                    <p style="min-height: auto; font-size: 13px;">课程作业相关问题欢迎来信</p>
+                </article>
+                <article class="guide-item reveal">
+                    <div class="guide-num">址</div>
+                    <h3>班级</h3>
+                    <p>计算机科学与技术（专升本 18 班）</p>
+                    <p style="min-height: auto; font-size: 13px;">四川 · 成都</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <footer class="site-footer">
+        <div class="wrap">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <span class="seal">纹脉</span>
+                    <p>
+                        纹脉 · 中华非物质文化遗产数字馆<br>
+                        以数字长卷记录非遗门类、技艺与传承，
+                        愿每一次点击，都是一次与传统握手。
+                    </p>
+                </div>
+
+                <div class="footer-col">
+                    <h4>关于本站</h4>
+                    <ul>
+                        <li>《Web 前端开发》课程期末考核作品</li>
+                        <li>仅供学习交流，不作商业用途</li>
+                        <li>图片为原创素材；背景音乐引用自游戏原声，版权归原权利人，仅作学习交流</li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>制作人员</h4>
+                    <ul>
+                        <li><span class="label">制 作 人</span>李圣杰</li>
+                        <li><span class="label">班 级</span>计算机科学与技术（专升本 18 班）</li>
+                        <li><span class="label">电 话</span><a href="tel:15126453457">15126453457</a></li>
+                        <li><span class="label">邮 箱</span><a href="mailto:1598065241@qq.com">1598065241@qq.com</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>站点导航</h4>
+                    <ul>
+                        <li><a href="index.html">首页 · 长卷</a></li>
+                        <li><a href="heritage.html">非遗名录 · 十大门类</a></li>
+                        <li><a href="craft.html">匠心技艺 · 工序拆解</a></li>
+                        <li><a href="gallery.html">胶片藏珍 · 十二格胶片</a></li>
+                        <li><a href="interactive.html">互动体验 · 测验与预约</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="copyright">
+                © 2026 纹脉 · 中华非物质文化遗产数字馆 | 版权所有，未经许可请勿转载 | 设计与制作：李圣杰 | 联系邮箱:1598065241@qq.com
+            </div>
+        </div>
+    </footer>
+
+    <button class="to-top" id="toTop" type="button" aria-label="回到顶部">↑</button>
+    <script src="js/main.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="胶片藏珍：以老式胶片放映机的方式，逐格放映剪纸、脸谱、皮影、青花、景泰蓝、云锦等十二件非遗藏品，可点击放大并左右切换。">
+    <meta name="keywords" content="胶片放映机,非遗藏品,景泰蓝,唐三彩,云锦,龙泉青瓷,灯箱">
+    <meta name="author" content="李圣杰">
+    <title>胶片藏珍 · 纹脉 · 中华非物质文化遗产数字馆</title>
+    <link rel="icon" type="image/png" href="images/站点图标.png">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <header class="site-header" id="top">
+        <div class="topbar">
+            <div class="wrap">
+                <span class="topbar-left">弘扬中华优秀传统文化 · 非遗数字长卷</span>
+                <span class="topbar-right">国家级非遗代表性项目 1557 项 · 人类非遗名录 44 项</span>
+            </div>
+        </div>
+
+        <div class="wrap nav-wrap">
+            <a class="brand" href="index.html" title="返回首页">
+                <span class="seal">纹脉</span>
+                <span class="brand-text">
+                    <strong>中华非遗数字馆</strong>
+                    <em>Intangible Cultural Heritage</em>
+                </span>
+            </a>
+
+            <button class="nav-toggle" id="navToggle" type="button" aria-label="展开导航菜单">
+                <span></span>
+            </button>
+
+            <nav class="site-nav" id="siteNav">
+                <ul>
+                    <li><a href="index.html">首 页</a></li>
+                    <li><a href="heritage.html">非遗名录</a></li>
+                    <li><a href="craft.html">匠心技艺</a></li>
+                    <li><a href="gallery.html" class="active">胶片藏珍</a></li>
+                    <li><a href="interactive.html">互动体验</a></li>
+                </ul>
+            </nav>
+
+            <button class="theme-btn" id="themeToggle" type="button" title="切换宣纸 / 夜展模式">夜</button>
+        </div>
+    </header>
+    <section class="page-banner" style="background-image: url('images/放映厅横幅.jpg');">
+        <div class="wrap">
+            <p class="crumb"><a href="index.html">首页</a> / 胶片藏珍</p>
+            <h1>胶片藏珍
+                <small>十 二 格 胶 片 · 一 座 流 动 的 展 柜</small>
+            </h1>
+        </div>
+    </section>
+
+    <!-- ==================== 放映台 ==================== -->
+    <section class="section">
+        <div class="wrap">
+            <div class="sec-head reveal">
+                <span class="sec-tag">放 映 台</span>
+                <h2>把展柜，<em>装进一卷胶片</em></h2>
+                <p class="sec-desc">
+                    博物馆的展柜是静止的，胶片是流动的。这里用一台老式放映机的姿态陈列十二件藏品：
+                    左边装片，右边成像，下面是一条可以拨动的胶片带。
+                    点击任意一格胶片，银幕即刻换片；点击银幕上的大图，还能把画面推到眼前细看。
+                </p>
+                <div class="sec-line"></div>
+            </div>
+
+            <div class="gallery-stage reveal">
+                <!-- 左：放映机（纯 CSS 绘制，胶片盘持续转动） -->
+                <aside class="projector">
+                    <h3>35 mm 放映机</h3>
+                    <p>双盘供片 · 每秒 24 格</p>
+
+                    <div class="reel-box">
+                        <span class="reel r1"></span>
+                        <span class="reel r2"></span>
+                    </div>
+
+                    <div class="machine"></div>
+                    <p class="proj-vert">一卷胶片 · 十二件藏品 · 逐格放映</p>
+                </aside>
+
+                <!-- 右：银幕 -->
+                <div class="stage-view">
+                    <div class="stage-photo" id="stagePhoto" aria-label="点击放大查看">
+                        <img id="stageImg" src="images/剪纸团花.jpg" alt="剪纸团花">
+                        <div class="stage-caption">
+                            <h4 id="stageTitle">剪纸团花</h4>
+                            <p id="stageMeta">传统美术 · 镂空 · 团花 · 鱼莲纹</p>
+                        </div>
+                    </div>
+
+                    <div class="stage-tools">
+                        <p class="stage-index">第 <b id="stageNo">01</b> 格 / 共 12 格</p>
+                        <div class="stage-btns">
+                            <button type="button" id="stageAuto" class="on" aria-pressed="true">暂停放映</button>
+                            <button type="button" id="stagePrev">← 上一格</button>
+                            <button type="button" id="stageNext">下一格 →</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="film-strip-wrap reveal">
+                <div class="film-strip" id="filmStrip">
+                    <figure class="frame active" data-img="images/剪纸团花.jpg" data-title="剪纸团花"
+                        data-meta="传统美术 · 镂空 · 团花 · 鱼莲纹 · 春节张贴于窗棂">
+                        <img src="images/剪纸团花.jpg" alt="剪纸团花">
+                        <span>剪纸团花</span>
+                    </figure>
+                    <figure class="frame" data-img="images/京剧脸谱.jpg" data-title="京剧脸谱"
+                        data-meta="传统戏剧 · 勾脸 · 行当 · 色彩即性格">
+                        <img src="images/京剧脸谱.jpg" alt="京剧脸谱">
+                        <span>京剧脸谱</span>
+                    </figure>
+                    <figure class="frame" data-img="images/皮影人物.jpg" data-title="皮影人物"
+                        data-meta="传统戏剧 · 牛皮雕刻 · 透光成影">
+                        <img src="images/皮影人物.jpg" alt="皮影人物">
+                        <span>皮影人物</span>
+                    </figure>
+                    <figure class="frame" data-img="images/青花瓷瓶.jpg" data-title="青花瓷瓶"
+                        data-meta="传统技艺 · 钴蓝 · 釉下彩 · 分水技法">
+                        <img src="images/青花瓷瓶.jpg" alt="青花瓷瓶">
+                        <span>青花瓷瓶</span>
+                    </figure>
+                    <figure class="frame" data-img="images/榫卯斗拱.jpg" data-title="榫卯斗拱"
+                        data-meta="传统技艺 · 榫卯咬合 · 不用一钉">
+                        <img src="images/榫卯斗拱.jpg" alt="榫卯斗拱">
+                        <span>榫卯斗拱</span>
+                    </figure>
+                    <figure class="frame" data-img="images/苏绣团扇.jpg" data-title="苏绣团扇"
+                        data-meta="传统美术 · 平针 · 双面绣 · 丝理">
+                        <img src="images/苏绣团扇.jpg" alt="苏绣团扇">
+                        <span>苏绣团扇</span>
+                    </figure>
+                    <figure class="frame" data-img="images/竹编器具.jpg" data-title="竹编器具"
+                        data-meta="传统技艺 · 劈丝 · 经纬编织">
+                        <img src="images/竹编器具.jpg" alt="竹编器具">
+                        <span>竹编器具</span>
+                    </figure>
+                    <figure class="frame" data-img="images/制茶技艺.jpg" data-title="制茶技艺"
+                        data-meta="传统技艺 · 炒青 · 揉捻 · 火候">
+                        <img src="images/制茶技艺.jpg" alt="制茶技艺">
+                        <span>制茶技艺</span>
+                    </figure>
+                    <figure class="frame" data-img="images/景泰蓝赏瓶.jpg" data-title="景泰蓝赏瓶"
+                        data-meta="传统技艺 · 掐丝 · 点蓝 · 烧蓝">
+                        <img src="images/景泰蓝赏瓶.jpg" alt="景泰蓝赏瓶">
+                        <span>景泰蓝赏瓶</span>
+                    </figure>
+                    <figure class="frame" data-img="images/唐三彩骆驼.jpg" data-title="唐三彩骆驼"
+                        data-meta="传统技艺 · 低温铅釉 · 釉色流淌 · 载乐俑">
+                        <img src="images/唐三彩骆驼.jpg" alt="唐三彩骆驼">
+                        <span>唐三彩骆驼</span>
+                    </figure>
+                    <figure class="frame" data-img="images/龙泉青瓷碗.jpg" data-title="龙泉青瓷碗"
+                        data-meta="传统技艺 · 梅子青 · 开片 · 高温还原焰">
+                        <img src="images/龙泉青瓷碗.jpg" alt="龙泉青瓷碗">
+                        <span>龙泉青瓷碗</span>
+                    </figure>
+                    <figure class="frame" data-img="images/云锦织金.jpg" data-title="云锦织金"
+                        data-meta="传统技艺 · 大花楼织机 · 妆花 · 金线显花">
+                        <img src="images/云锦织金.jpg" alt="云锦织金">
+                        <span>云锦织金</span>
+                    </figure>
+                </div>
+            </div>
+
+            <div class="note-line reveal">
+                <p>观影提示：拖拽或横向滚动胶片带可以看完整卷；点击任意一格换片，点击银幕打开灯箱。</p>
+            </div>
+        </div>
+    </section>
+    <section class="section">
+        <div class="wrap">
+            <div class="sec-head reveal">
+                <span class="sec-tag">藏 品 档 案</span>
+                <h2>十二件，<em>一张表格看明白</em></h2>
+                <p class="sec-desc">
+                    胶片负责好看，表格负责说清楚。下表把放映台上的十二件藏品按门类、工艺与年代归位，
+                    方便对照：哪些属于「美术」，哪些属于「技艺」，各自的关键动作又是什么。
+                </p>
+                <div class="sec-line"></div>
+            </div>
+
+            <div class="table-scroll reveal">
+                <table class="data-table">
+                    <caption>表 1 胶片藏珍 · 十二件藏品档案</caption>
+                    <thead>
+                        <tr>
+                            <th>藏品</th>
+                            <th>门类</th>
+                            <th>关键工艺</th>
+                            <th>年代 · 流布</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>剪纸团花</td>
+                            <td>传统美术</td>
+                            <td>折、剪、镂空，鱼戏莲间</td>
+                            <td>南北各地 · 春节贴窗</td>
+                        </tr>
+                        <tr>
+                            <td>京剧脸谱</td>
+                            <td>传统戏剧</td>
+                            <td>勾脸、勒头，以色定性格</td>
+                            <td>清中叶 · 形成于北京</td>
+                        </tr>
+                        <tr>
+                            <td>皮影人物</td>
+                            <td>传统戏剧</td>
+                            <td>牛皮雕刻、染色、装签</td>
+                            <td>宋元以来 · 流布北方</td>
+                        </tr>
+                        <tr>
+                            <td>青花瓷瓶</td>
+                            <td>传统技艺</td>
+                            <td>钴料绘于坯、罩釉高温一次烧成</td>
+                            <td>元代成熟 · 明清鼎盛</td>
+                        </tr>
+                        <tr>
+                            <td>榫卯斗拱</td>
+                            <td>传统技艺</td>
+                            <td>榫头咬合、层层出挑，不用一钉</td>
+                            <td>唐宋至清 · 官式营造</td>
+                        </tr>
+                        <tr>
+                            <td>苏绣团扇</td>
+                            <td>传统美术</td>
+                            <td>平针、套针、双面绣</td>
+                            <td>明清以来 · 苏州一带</td>
+                        </tr>
+                        <tr>
+                            <td>竹编器具</td>
+                            <td>传统技艺</td>
+                            <td>劈篾成丝、经纬交织</td>
+                            <td>南方竹乡 · 日常器物</td>
+                        </tr>
+                        <tr>
+                            <td>制茶技艺</td>
+                            <td>传统技艺</td>
+                            <td>杀青、揉捻、发酵、干燥</td>
+                            <td>2022 年列入人类非遗</td>
+                        </tr>
+                        <tr>
+                            <td>景泰蓝赏瓶</td>
+                            <td>传统技艺</td>
+                            <td>掐丝、点蓝、烧蓝、磨光</td>
+                            <td>明代景泰年间得名</td>
+                        </tr>
+                        <tr>
+                            <td>唐三彩骆驼</td>
+                            <td>传统技艺</td>
+                            <td>低温铅釉、二次烧成，釉色自然流淌</td>
+                            <td>唐代 · 中原窑口</td>
+                        </tr>
+                        <tr>
+                            <td>龙泉青瓷碗</td>
+                            <td>传统技艺</td>
+                            <td>梅子青釉、开片，约 1300℃ 还原焰</td>
+                            <td>宋代兴盛 · 浙江龙泉</td>
+                        </tr>
+                        <tr>
+                            <td>云锦织金</td>
+                            <td>传统技艺</td>
+                            <td>大花楼织机、妆花、金线显花</td>
+                            <td>明清 · 南京</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="note-line reveal">
+                <ol>
+                    <li>胶片带共十二格，格序即展出顺序，可按「上一格／下一格」逐格观看。</li>
+                    <li>灯箱打开后，用键盘的 ← → 切换,Esc 或点击画面外的留白退出。</li>
+                    <li>所有藏品图均为本站原创绘制的示意图，不作文物鉴定依据。</li>
+                </ol>
+            </div>
+        </div>
+    </section>
+    <footer class="site-footer">
+        <div class="wrap">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <span class="seal">纹脉</span>
+                    <p>
+                        纹脉 · 中华非物质文化遗产数字馆<br>
+                        以数字长卷记录非遗门类、技艺与传承，
+                        愿每一次点击，都是一次与传统握手。
+                    </p>
+                </div>
+
+                <div class="footer-col">
+                    <h4>关于本站</h4>
+                    <ul>
+                        <li>《Web 前端开发》课程期末考核作品</li>
+                        <li>仅供学习交流，不作商业用途</li>
+                        <li>图片为原创素材；背景音乐引用自游戏原声，版权归原权利人，仅作学习交流</li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>制作人员</h4>
+                    <ul>
+                        <li><span class="label">制 作 人</span>李圣杰</li>
+                        <li><span class="label">班 级</span>计算机科学与技术（专升本 18 班）</li>
+                        <li><span class="label">电 话</span><a href="tel:15126453457">15126453457</a></li>
+                        <li><span class="label">邮 箱</span><a href="mailto:1598065241@qq.com">1598065241@qq.com</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>站点导航</h4>
+                    <ul>
+                        <li><a href="index.html">首页 · 长卷</a></li>
+                        <li><a href="heritage.html">非遗名录 · 十大门类</a></li>
+                        <li><a href="craft.html">匠心技艺 · 工序拆解</a></li>
+                        <li><a href="gallery.html">胶片藏珍 · 十二格胶片</a></li>
+                        <li><a href="interactive.html">互动体验 · 测验与预约</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="copyright">
+                © 2026 纹脉 · 中华非物质文化遗产数字馆 | 版权所有，未经许可请勿转载 | 设计与制作：李圣杰 | 联系邮箱:1598065241@qq.com
+            </div>
+        </div>
+    </footer>
+
+
+    <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="藏品大图">
+        <p class="lb-count" id="lbCount">01 / 12</p>
+        <button class="lb-close" id="lbClose" type="button" aria-label="关闭">x</button>
+        <button class="lb-nav lb-prev" id="lbPrev" type="button" aria-label="上一张"><</button>
+        <figure class="lb-figure">
+            <img id="lbImg" src="images/剪纸团花.jpg" alt="剪纸团花">
+            <figcaption id="lbCap"><b>剪纸团花</b>传统美术 · 镂空 · 团花 · 鱼莲纹</figcaption>
+        </figure>
+        <button class="lb-nav lb-next" id="lbNext" type="button" aria-label="下一张">></button>
+    </div>
+
+    <button class="to-top" id="toTop" type="button" aria-label="回到顶部">↑</button>
+    <script src="js/main.js"></script>
+</body>
+
+</html>
